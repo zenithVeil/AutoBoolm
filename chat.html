@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#B79DCB">
+    <title>Chat - AutiBloom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/chat.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <a href="#chat-container" class="skip-link">Skip to chat</a>
+
+    <header class="nav">
+        <div class="nav-inner">
+            <a href="index.html" class="brand">
+                <span style="font-size:1.8rem;">🌸</span>
+                <span class="logo-word">AutiBloom</span>
+            </a>
+            <div class="header-controls">
+                <button id="voice-input-btn" class="icon-btn" aria-label="Voice input">🎤</button>
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
+                <button id="clear-btn" class="icon-btn" aria-label="Clear chat">🗑️</button>
+                <a href="index.html" class="icon-btn" aria-label="Home">🏠</a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="chat-section">
+            <div class="chat-header">
+                <div class="status-info">
+                    <span class="status-dot online" id="status-dot"></span>
+                    <span id="status-text">Online</span>
+                </div>
+                <div class="llm-status">
+                    <span>🧠 AI: </span>
+                    <span id="llm-status-text">Checking...</span>
+                </div>
+            </div>
+
+            <div id="chat-container" class="chat-container" role="log" aria-live="polite"></div>
+
+            <div class="quick-actions" role="toolbar" aria-label="Quick actions">
+                <button class="quick-btn" data-query="My baby won't stop crying. What should I do?">😢 Crying</button>
+                <button class="quick-btn" data-query="How do I start a feeding routine?">🍼 Feeding</button>
+                <button class="quick-btn" data-query="My baby won't sleep. Help!">😴 Sleep</button>
+                <button class="quick-btn" data-query="I'm feeling really overwhelmed right now">💙 Overwhelmed</button>
+                <button class="quick-btn" data-query="What's a good daily routine for my baby?">📋 Routine</button>
+                <button class="quick-btn" data-query="I need sensory-friendly parenting tips">🌿 Sensory</button>
+            </div>
+
+            <div class="chat-input-area">
+                <button id="voice-input-btn2" class="input-btn" aria-label="Voice input">🎤</button>
+                <textarea 
+                    id="user-input" 
+                    rows="2" 
+                    placeholder="Type your message here..."
+                    aria-label="Type your message"
+                    aria-describedby="input-hint"
+                ></textarea>
+                <button id="send-btn" class="input-btn send-btn" aria-label="Send message">➤</button>
+            </div>
+            <div id="input-hint" class="sr-only">Press Enter to send, Shift+Enter for new line</div>
+        </section>
+    </main>
+
+    <footer>
+        <p>🔒 All conversations stay private on your device</p>
+    </footer>
+
+    <script src="js/core/privacy.js"></script>
+    <script src="js/core/llm-client.js"></script>
+    <script src="js/core/memory.js"></script>
+    <script src="js/agents/baby-care-agent.js"></script>
+    <script src="js/agents/orchestrator.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

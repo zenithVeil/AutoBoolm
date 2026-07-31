@@ -1,0 +1,68 @@
+{
+    "name": "AutiBloom - Gentle Support for Autistic Parents",
+    "short_name": "AutiBloom",
+    "description": "AI-powered support for autistic parents navigating baby care",
+    "start_url": "/",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#FBF7FA",
+    "theme_color": "#B79DCB",
+    "categories": ["healthcare", "parenting", "accessibility"],
+    "icons": [
+      {
+        "src": "assets/icons/icon-72.png",
+        "sizes": "72x72",
+        "type": "image/png",
+        "purpose": "any maskable"
+      },
+      {
+        "src": "assets/icons/icon-96.png",
+        "sizes": "96x96",
+        "type": "image/png",
+        "purpose": "any maskable"
+      },
+      {
+        "src": "assets/icons/icon-128.png",
+        "sizes": "128x128",
+        "type": "image/png",
+        "purpose": "any maskable"
+      },
+      {
+        "src": "assets/icons/icon-144.png",
+        "sizes": "144x144",
+        "type": "image/png",
+        "purpose": "any maskable"
+      },
+      {
+        "src": "assets/icons/icon-152.png",
+        "sizes": "152x152",
+        "type": "image/png",
+        "purpose": "any maskable"
+      },
+      {
+        "src": "assets/icons/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any maskable"
+      },
+      {
+        "src": "assets/icons/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any maskable"
+      }
+    ],
+    "shortcuts": [
+      {
+        "name": "Start Chat",
+        "description": "Open the support chat",
+        "url": "/chat.html",
+        "icons": [
+          {
+            "src": "assets/icons/icon-96.png",
+            "sizes": "96x96"
+          }
+        ]
+      }
+    ]
+  }

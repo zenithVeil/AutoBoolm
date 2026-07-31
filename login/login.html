@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - AutiBloom</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #FBF7FA;
+            --blue: #D6EAF8;
+            --blue-deep: #7FB3D9;
+            --pink: #FADADD;
+            --pink-deep: #E9A9B2;
+            --lavender: #E8DAEF;
+            --lavender-deep: #B79DCB;
+            --card: #FFFFFF;
+            --ink: #4B4B55;
+            --ink-soft: #6B7280;
+            --radius: 22px;
+            --shadow: 0 10px 30px rgba(183, 157, 203, 0.16);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body {
+            font-family: 'Atkinson Hyperlegible', sans-serif;
+            background: var(--bg);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 48px 40px;
+            max-width: 440px;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .login-header .logo-icon {
+            font-size: 48px;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .login-header h1 {
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 2rem;
+            color: var(--ink);
+        }
+
+        .login-header p {
+            color: var(--ink-soft);
+            font-size: 1rem;
+            margin-top: 4px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--ink);
+            font-size: 0.95rem;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid #E5E7EB;
+            border-radius: 14px;
+            font-family: 'Atkinson Hyperlegible', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+            background: var(--bg);
+            color: var(--ink);
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--blue-deep);
+            box-shadow: 0 0 0 4px rgba(127, 179, 217, 0.15);
+        }
+
+        .form-group input::placeholder {
+            color: #B0B8C4;
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--pink-deep);
+            color: #fff;
+            border: none;
+            border-radius: 14px;
+            font-family: 'Baloo 2', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 169, 178, 0.4);
+        }
+
+        .login-btn:focus-visible {
+            outline: 3px solid var(--blue-deep);
+            outline-offset: 3px;
+        }
+
+        .demo-note {
+            margin-top: 20px;
+            padding: 16px;
+            background: var(--bg);
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--ink-soft);
+            border: 1px dashed #D1D5DB;
+        }
+
+        .demo-note strong {
+            color: var(--ink);
+        }
+
+        .back-link {
+            display: block;
+            text-align: center;
+            margin-top: 16px;
+            color: var(--ink-soft);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: var(--blue-deep);
+        }
+
+        .login-footer {
+            margin-top: 28px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--ink-soft);
+        }
+
+        .login-footer .privacy-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 32px 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container" role="main">
+        <div class="login-header">
+            <span class="logo-icon">🌸</span>
+            <h1>AutiBloom</h1>
+            <p>Gentle support for your parenting journey</p>
+        </div>
+
+        <form id="login-form" aria-label="Login form">
+            <div class="form-group">
+                <label for="email">📧 Email Address</label>
+                <input 
+                    type="email" 
+                    id="email" 
+                    placeholder="you@example.com" 
+                    required 
+                    aria-required="true"
+                    autocomplete="email"
+                >
+            </div>
+            <div class="form-group">
+                <label for="password">🔒 Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    placeholder="Enter your password" 
+                    required 
+                    aria-required="true"
+                    autocomplete="current-password"
+                >
+            </div>
+            <button type="submit" class="login-btn">🌸 Start Your Journey</button>
+        </form>
+
+        <div class="demo-note">
+            💡 <strong>Demo Mode:</strong> Use any email & password to try the app.<br>
+            All data stays on your device. 🔒
+        </div>
+
+        <a href="../index.html" class="back-link">← Back to Home</a>
+
+        <div class="login-footer">
+            <span class="privacy-badge">🔐 Privacy-first · Local data only</span>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            if (email) {
+                // Store user session
+                localStorage.setItem('autibloom_user', JSON.stringify({
+                    email: email,
+                    loginTime: new Date().toISOString(),
+                    userId: 'user_' + Date.now()
+                }));
+                // Redirect to chat
+                window.location.href = '../chat.html';
+            }
+        });
+    </script>
+</body>
+</html>
