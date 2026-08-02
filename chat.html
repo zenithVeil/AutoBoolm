@@ -1,82 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#B79DCB">
-    <title>Chat - AutiBloom</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/chat.css">
-    <link rel="manifest" href="manifest.json">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chat — AutiBloom</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/chat.css">
 </head>
 <body>
-    <a href="#chat-container" class="skip-link">Skip to chat</a>
 
-    <header class="nav">
-        <div class="nav-inner">
-            <a href="index.html" class="brand">
-                <span style="font-size:1.8rem;">🌸</span>
-                <span class="logo-word">AutiBloom</span>
-            </a>
-            <div class="header-controls">
-                <button id="voice-input-btn" class="icon-btn" aria-label="Voice input">🎤</button>
-                <button id="theme-toggle" class="icon-btn" aria-label="Toggle dark mode">🌙</button>
-                <button id="clear-btn" class="icon-btn" aria-label="Clear chat">🗑️</button>
-                <a href="index.html" class="icon-btn" aria-label="Home">🏠</a>
-            </div>
-        </div>
-    </header>
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="16" cy="16" r="5" fill="#E3A857"/>
+      <ellipse cx="16" cy="7" rx="4.5" ry="6" fill="#6B8F71"/>
+      <ellipse cx="16" cy="25" rx="4.5" ry="6" fill="#6B8F71"/>
+      <ellipse cx="7" cy="16" rx="6" ry="4.5" fill="#A79FC7"/>
+      <ellipse cx="25" cy="16" rx="6" ry="4.5" fill="#A79FC7"/>
+    </svg>
+    AutiBloom
+  </a>
+  <nav class="topnav">
+    <a href="dashboard.html" data-page="dashboard">Dashboard</a>
+    <a href="chat.html" data-page="chat">Chat</a>
+    <a href="growth.html" data-page="growth">Growth</a>
+  </nav>
+</header>
 
-    <main>
-        <section class="chat-section">
-            <div class="chat-header">
-                <div class="status-info">
-                    <span class="status-dot online" id="status-dot"></span>
-                    <span id="status-text">Online</span>
-                </div>
-                <div class="llm-status">
-                    <span>🧠 AI: </span>
-                    <span id="llm-status-text">Checking...</span>
-                </div>
-            </div>
+<div class="chat-shell">
+  <div id="babyInfo" class="chat-baby-bar">
+    <span>👶 Helping with <strong id="displayBabyName">Baby</strong> (<span id="displayBabyAge">0 months</span>)</span>
+    <button id="calmToggle" class="btn-calm" aria-pressed="false" onclick="toggleCalmMode()">🌙 Calm mode</button>
+  </div>
 
-            <div id="chat-container" class="chat-container" role="log" aria-live="polite"></div>
+  <div id="chatMessages" class="chat-messages">
+    <div class="message bot">
+      <span class="topic-title">AutiBloom Assistant</span>
+      <p>Hi! I'm here for feeding, sleep, diaper, crying, routine, and play questions — plus support if you're the one feeling overloaded. Topics come with tickable steps you can check off as you go.</p>
+      <p>Tap a button below or type a question. Everything here runs on-device.</p>
+    </div>
+  </div>
 
-            <div class="quick-actions" role="toolbar" aria-label="Quick actions">
-                <button class="quick-btn" data-query="My baby won't stop crying. What should I do?">😢 Crying</button>
-                <button class="quick-btn" data-query="How do I start a feeding routine?">🍼 Feeding</button>
-                <button class="quick-btn" data-query="My baby won't sleep. Help!">😴 Sleep</button>
-                <button class="quick-btn" data-query="I'm feeling really overwhelmed right now">💙 Overwhelmed</button>
-                <button class="quick-btn" data-query="What's a good daily routine for my baby?">📋 Routine</button>
-                <button class="quick-btn" data-query="I need sensory-friendly parenting tips">🌿 Sensory</button>
-            </div>
+  <div class="quick-buttons">
+    <button onclick="quickAction('checkin')">💬 Check in with me</button>
+    <button onclick="quickAction('feeding')">🍼 Feeding</button>
+    <button onclick="quickAction('sleep')">😴 Sleep</button>
+    <button onclick="quickAction('diaper')">🧻 Diaper</button>
+    <button onclick="quickAction('crying')">😢 Crying</button>
+    <button onclick="quickAction('routine')">📋 Routine</button>
+    <button onclick="quickAction('play')">🧸 Play</button>
+    <button onclick="quickAction('overload')">🌿 I'm overloaded</button>
+    <button class="emergency" onclick="quickAction('emergency')">🚨 Emergency</button>
+  </div>
 
-            <div class="chat-input-area">
-                <button id="voice-input-btn2" class="input-btn" aria-label="Voice input">🎤</button>
-                <textarea 
-                    id="user-input" 
-                    rows="2" 
-                    placeholder="Type your message here..."
-                    aria-label="Type your message"
-                    aria-describedby="input-hint"
-                ></textarea>
-                <button id="send-btn" class="input-btn send-btn" aria-label="Send message">➤</button>
-            </div>
-            <div id="input-hint" class="sr-only">Press Enter to send, Shift+Enter for new line</div>
-        </section>
-    </main>
+  <div class="chat-input-area">
+    <input type="text" id="userInput" placeholder="Type your question…" aria-label="Type your question">
+    <button class="btn-send" onclick="sendMessage()" aria-label="Send message">➤</button>
+  </div>
+</div>
 
-    <footer>
-        <p>🔒 All conversations stay private on your device</p>
-    </footer>
-
-    <script src="js/core/privacy.js"></script>
-    <script src="js/core/llm-client.js"></script>
-    <script src="js/core/memory.js"></script>
-    <script src="js/agents/baby-care-agent.js"></script>
-    <script src="js/agents/orchestrator.js"></script>
-    <script src="js/main.js"></script>
+<script src="js/app.js"></script>
+<script src="js/responses.js"></script>
+<script src="js/checklists.js"></script>
+<script src="js/chat.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const pending = sessionStorage.getItem('autibloom_open_topic');
+    if (pending) {
+      sessionStorage.removeItem('autibloom_open_topic');
+      setTimeout(() => { if (window.quickAction) window.quickAction(pending); }, 300);
+    }
+  });
+</script>
 </body>
 </html>

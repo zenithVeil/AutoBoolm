@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your space — AutiBloom</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .dash-hero {
+    padding: var(--space-4) var(--space-3);
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: var(--space-4);
+    align-items: center;
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  @media (max-width: 720px) { .dash-hero { grid-template-columns: 1fr; text-align: center; } }
+  .quick-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-2);
+    max-width: 1080px;
+    margin: 0 auto var(--space-5);
+    padding: 0 var(--space-3);
+  }
+  .quick-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+    text-decoration: none;
+    color: var(--ink);
+  }
+  .quick-card .feature-icon { width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; background: var(--sage-tint); border-radius: 12px; font-size: 1.3rem; }
+  .quick-card:hover { border-color: var(--sage); }
+  .log-list { list-style: none; padding: 0; margin: 0; }
+  .log-list li { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; color: var(--ink-soft); }
+  .log-list li:last-child { border-bottom: none; }
+  .sign-out { font-size: 0.82rem; }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="16" cy="16" r="5" fill="#E3A857"/>
+      <ellipse cx="16" cy="7" rx="4.5" ry="6" fill="#6B8F71"/>
+      <ellipse cx="16" cy="25" rx="4.5" ry="6" fill="#6B8F71"/>
+      <ellipse cx="7" cy="16" rx="6" ry="4.5" fill="#A79FC7"/>
+      <ellipse cx="25" cy="16" rx="6" ry="4.5" fill="#A79FC7"/>
+    </svg>
+    AutiBloom
+  </a>
+  <nav class="topnav">
+    <a href="dashboard.html" data-page="dashboard">Dashboard</a>
+    <a href="chat.html" data-page="chat">Chat</a>
+    <a href="growth.html" data-page="growth">Growth</a>
+    <a href="#" class="sign-out" onclick="return signOut()">Sign out</a>
+  </nav>
+</header>
+
+<section class="dash-hero">
+  <div>
+    <span class="eyebrow">Welcome back</span>
+    <h1 id="greeting">Hi there.</h1>
+    <p id="babySummary" class="muted">Loading your space…</p>
+    <div class="cta-row" style="justify-content:flex-start;">
+      <a href="chat.html" class="btn btn-primary">Open chat assistant</a>
+    </div>
+  </div>
+  <div class="bloom-wrap">
+    <svg class="bloom" viewBox="0 0 140 140" aria-hidden="true">
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--sage)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--lavender)" transform="rotate(60 70 70)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--sage)" transform="rotate(120 70 70)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--lavender)" transform="rotate(180 70 70)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--sage)" transform="rotate(240 70 70)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--lavender)" transform="rotate(300 70 70)"/></g>
+      <circle cx="70" cy="70" r="16" fill="var(--marigold)"/>
+    </svg>
+    <span class="bloom-label" id="breathLabel">Follow the bloom</span>
+  </div>
+</section>
+
+<div class="quick-grid">
+  <a href="chat.html#feeding" class="quick-card card" onclick="presetTopic('feeding')">
+    <div class="feature-icon">🍼</div>
+    <h3>Feeding</h3>
+    <p class="muted" style="margin:0;">Cues, positioning, sensory tips.</p>
+  </a>
+  <a href="chat.html#sleep" class="quick-card card" onclick="presetTopic('sleep')">
+    <div class="feature-icon">😴</div>
+    <h3>Sleep</h3>
+    <p class="muted" style="margin:0;">Routines for calmer nights.</p>
+  </a>
+  <a href="chat.html#crying" class="quick-card card" onclick="presetTopic('crying')">
+    <div class="feature-icon">😢</div>
+    <h3>Crying</h3>
+    <p class="muted" style="margin:0;">A steady checklist for hard moments.</p>
+  </a>
+  <a href="chat.html#routine" class="quick-card card" onclick="presetTopic('routine')">
+    <div class="feature-icon">📋</div>
+    <h3>Routine</h3>
+    <p class="muted" style="margin:0;">Simple daily loops.</p>
+  </a>
+  <a href="chat.html#overload" class="quick-card card" onclick="presetTopic('overload')">
+    <div class="feature-icon">🌿</div>
+    <h3>I'm overloaded</h3>
+    <p class="muted" style="margin:0;">Grounding tools for you, right now.</p>
+  </a>
+  <a href="chat.html#emergency" class="quick-card card" onclick="presetTopic('emergency')" style="border-color:var(--danger);">
+    <div class="feature-icon" style="background:var(--danger-tint);">🚨</div>
+    <h3 style="color:var(--danger);">Emergency</h3>
+    <p class="muted" style="margin:0;">Get pointed to real help fast.</p>
+  </a>
+  <a href="growth.html" class="quick-card card">
+    <div class="feature-icon">📈</div>
+    <h3>Growth &amp; checkups</h3>
+    <p class="muted" style="margin:0;">Track weight, height, and appointments.</p>
+  </a>
+</div>
+
+<section class="wrap narrow" style="padding-bottom: var(--space-5);">
+  <div class="card" style="margin-bottom: var(--space-2);">
+    <h3>Today's checklists</h3>
+    <ul class="log-list" id="checklistSummary"><li>Open a topic in chat and tick off steps — progress shows here.</li></ul>
+  </div>
+  <div class="card">
+    <h3>Recent activity</h3>
+    <ul class="log-list" id="logList"><li>No activity yet — it'll show up here as you use the chat.</li></ul>
+  </div>
+</section>
+
+<footer class="site-footer">
+  AutiBloom · Everything above lives only on this device. · Not a medical device.
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/responses.js"></script>
+<script src="js/checklists.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const profile = AutiBloom.requireProfileOrRedirect();
+    if (!profile) return;
+    AutiBloom.initTopbar('dashboard');
+
+    document.getElementById('greeting').textContent = `Hi, ${profile.parentName}.`;
+    document.getElementById('babySummary').textContent =
+      `You're set up for ${profile.babyName}, ${AutiBloom.babyAgeLabel(profile.babyAge)}.`;
+
+    AutiBloom.startBreathingCycle(document.getElementById('breathLabel'));
+
+    const log = AutiBloom.getLog();
+    if (log.length) {
+      const list = document.getElementById('logList');
+      list.innerHTML = log.slice(0, 6).map(item => {
+        const when = new Date(item.at).toLocaleString(undefined, { hour: 'numeric', minute: '2-digit', month: 'short', day: 'numeric' });
+        return `<li>${item.note || item.type} · ${when}</li>`;
+      }).join('');
+    }
+
+    const summary = AutiBloomChecklists.getTodaySummary(AutiBloomResponses.TOPICS);
+    const withProgress = summary.filter(s => s.done > 0);
+    if (withProgress.length) {
+      document.getElementById('checklistSummary').innerHTML = withProgress.map(s =>
+        `<li>${s.title}: ${s.done}/${s.total} steps done today</li>`
+      ).join('');
+    }
+  });
+
+  function presetTopic(key) {
+    sessionStorage.setItem('autibloom_open_topic', key);
+  }
+
+  function signOut() {
+    if (confirm('This clears your saved profile from this device. Continue?')) {
+      AutiBloom.clearProfile();
+      window.location.href = 'index.html';
+    }
+    return false;
+  }
+</script>
+</body>
+</html>

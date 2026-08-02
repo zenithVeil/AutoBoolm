@@ -1,373 +1,134 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - AutiBloom</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        :root {
-            --white: #FFFFFF;
-            --blue: #DCEEFF;
-            --blue-deep: #7FB3D9;
-            --green: #DDEFD8;
-            --peach: #FFE8D9;
-            --gray: #F7F7F7;
-            --lavender: #E8DAEF;
-            --lavender-deep: #B79DCB;
-            --pink-deep: #E9A9B2;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AutiBloom — Gentle support for autistic parents</title>
+<meta name="description" content="AutiBloom is a calm, privacy-first companion for autistic parents caring for babies. Everything stays on your device.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .hero {
+    padding: var(--space-5) var(--space-3) var(--space-4);
+    text-align: center;
+  }
+  .hero .bloom { width: 180px; height: 180px; margin: 0 auto var(--space-3); }
+  .hero p.lede { max-width: 540px; margin: 0 auto var(--space-3); font-size: 1.08rem; }
+  .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: var(--space-2); }
+  .privacy-note { font-size: 0.85rem; color: var(--ink-soft); }
 
-            --text-main: #4A4A52;
-            --text-muted: #7C7C86;
-            --accent: #3E5C76;
-            --border-soft: #EAEAEE;
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: var(--space-2);
+    padding: 0 var(--space-3) var(--space-5);
+    max-width: 1080px;
+    margin: 0 auto;
+  }
+  .feature-icon {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--sage-tint); border-radius: 12px;
+    font-size: 1.3rem; margin-bottom: var(--space-1);
+  }
 
-            --radius-lg: 20px;
-            --radius-md: 14px;
-            --radius-full: 999px;
-
-            --shadow-soft: 0 4px 16px rgba(80, 80, 110, 0.08);
-            --shadow-hover: 0 10px 24px rgba(80, 80, 110, 0.13);
-
-            --font-heading: 'Poppins', sans-serif;
-            --font-body: 'Nunito', sans-serif;
-        }
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            font-family: var(--font-body);
-            background: var(--gray);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 20px;
-        }
-
-        .login-container {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-hover);
-            padding: 48px 40px;
-            max-width: 440px;
-            width: 100%;
-        }
-
-        .login-header {
-            text-align: center;
-            margin-bottom: 32px;
-        }
-
-        .login-header .logo-icon {
-            font-size: 48px;
-            display: block;
-        }
-
-        .login-header h1 {
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 2rem;
-            color: var(--accent);
-            margin: 4px 0;
-        }
-
-        .login-header p {
-            color: var(--text-muted);
-            font-size: 1rem;
-        }
-
-        .form-group {
-            margin-bottom: 20px;
-        }
-
-        .form-group label {
-            display: block;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: var(--text-main);
-            font-size: 0.95rem;
-        }
-
-        .form-group input {
-            width: 100%;
-            padding: 14px 18px;
-            border: 2px solid var(--border-soft);
-            border-radius: var(--radius-md);
-            font-family: var(--font-body);
-            font-size: 1rem;
-            transition: border-color 0.3s ease;
-            background: var(--gray);
-            color: var(--text-main);
-        }
-
-        .form-group input:focus {
-            outline: none;
-            border-color: var(--blue-deep);
-            box-shadow: 0 0 0 4px rgba(127, 179, 217, 0.15);
-        }
-
-        .form-group input::placeholder {
-            color: #B0B8C4;
-        }
-
-        .login-btn {
-            width: 100%;
-            padding: 16px;
-            background: var(--pink-deep);
-            color: white;
-            border: none;
-            border-radius: var(--radius-md);
-            font-family: var(--font-heading);
-            font-weight: 700;
-            font-size: 1.2rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .login-btn:hover {
-            background: var(--lavender-deep);
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-hover);
-        }
-
-        .login-btn:focus-visible {
-            outline: 3px solid var(--blue-deep);
-            outline-offset: 3px;
-        }
-
-        .demo-note {
-            margin-top: 20px;
-            padding: 16px;
-            background: var(--gray);
-            border-radius: var(--radius-md);
-            text-align: center;
-            font-size: 0.9rem;
-            color: var(--text-muted);
-            border: 1px dashed var(--border-soft);
-        }
-
-        .demo-note strong {
-            color: var(--text-main);
-        }
-
-        .back-link {
-            display: block;
-            text-align: center;
-            margin-top: 16px;
-            color: var(--text-muted);
-            text-decoration: none;
-            font-size: 0.9rem;
-            transition: color 0.3s ease;
-        }
-
-        .back-link:hover {
-            color: var(--blue-deep);
-        }
-
-        .login-footer {
-            margin-top: 28px;
-            text-align: center;
-            font-size: 0.8rem;
-            color: var(--text-muted);
-        }
-
-        .login-footer .privacy-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            background: var(--gray);
-            padding: 6px 14px;
-            border-radius: var(--radius-full);
-            font-size: 0.75rem;
-        }
-
-        .toggle-mode {
-            text-align: center;
-            margin-top: 16px;
-        }
-
-        .toggle-mode a {
-            color: var(--blue-deep);
-            text-decoration: none;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .toggle-mode a:hover {
-            text-decoration: underline;
-        }
-
-        @media (max-width: 480px) {
-            .login-container {
-                padding: 32px 24px;
-            }
-        }
-
-        @media (prefers-color-scheme: dark) {
-            :root {
-                --gray: #0F0F1F;
-                --white: #1A1A2E;
-                --text-main: #EAEAEA;
-                --text-muted: #AAAAAA;
-                --border-soft: #2A2A4A;
-                --shadow-soft: 0 4px 16px rgba(0, 0, 0, 0.3);
-                --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.4);
-            }
-
-            .form-group input {
-                background: #2A2A4A;
-                color: #EAEAEA;
-            }
-
-            .demo-note {
-                background: #2A2A4A;
-            }
-
-            .login-footer .privacy-badge {
-                background: #2A2A4A;
-            }
-        }
-    </style>
+  .why {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-5) var(--space-3);
+  }
+  .why .wrap { max-width: 720px; }
+</style>
 </head>
 <body>
-    <div class="login-container" role="main">
-        <div class="login-header">
-            <span class="logo-icon">🌸</span>
-            <h1>AutiBloom</h1>
-            <p>Gentle support for your parenting journey</p>
-        </div>
 
-        <!-- Login Form -->
-        <form id="login-form" aria-label="Login form">
-            <div class="form-group">
-                <label for="email">📧 Email Address</label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    placeholder="you@example.com" 
-                    required 
-                    aria-required="true"
-                    autocomplete="email"
-                >
-            </div>
-            <div class="form-group">
-                <label for="password">🔒 Password</label>
-                <input 
-                    type="password" 
-                    id="password" 
-                    placeholder="Enter your password" 
-                    required 
-                    aria-required="true"
-                    autocomplete="current-password"
-                >
-            </div>
-            <button type="submit" class="login-btn">🌸 Start Your Journey</button>
-        </form>
+<header class="topbar">
+  <a href="index.html" class="brand">
+    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <circle cx="16" cy="16" r="5" fill="#E3A857"/>
+      <ellipse cx="16" cy="7" rx="4.5" ry="6" fill="#6B8F71"/>
+      <ellipse cx="16" cy="25" rx="4.5" ry="6" fill="#6B8F71"/>
+      <ellipse cx="7" cy="16" rx="6" ry="4.5" fill="#A79FC7"/>
+      <ellipse cx="25" cy="16" rx="6" ry="4.5" fill="#A79FC7"/>
+    </svg>
+    AutiBloom
+  </a>
+  <nav class="topnav">
+    <a href="index.html" data-page="home">Home</a>
+    <a href="login.html" data-page="login">Sign in</a>
+  </nav>
+</header>
 
-        <!-- Signup Form (hidden by default) -->
-        <form id="signup-form" aria-label="Signup form" style="display:none;">
-            <div class="form-group">
-                <label for="signup-name">👤 Full Name</label>
-                <input 
-                    type="text" 
-                    id="signup-name" 
-                    placeholder="Your full name" 
-                    required 
-                    aria-required="true"
-                >
-            </div>
-            <div class="form-group">
-                <label for="signup-email">📧 Email Address</label>
-                <input 
-                    type="email" 
-                    id="signup-email" 
-                    placeholder="you@example.com" 
-                    required 
-                    aria-required="true"
-                >
-            </div>
-            <div class="form-group">
-                <label for="signup-password">🔒 Create Password</label>
-                <input 
-                    type="password" 
-                    id="signup-password" 
-                    placeholder="Create a strong password" 
-                    required 
-                    aria-required="true"
-                >
-            </div>
-            <button type="submit" class="login-btn">🌸 Create Account</button>
-        </form>
-
-        <div class="toggle-mode">
-            <a id="toggleFormLink">Need an account? Sign up →</a>
-        </div>
-
-        <div class="demo-note">
-            💡 <strong>Demo Mode:</strong> Use any email & password to try the app.<br>
-            All data stays on your device. 🔒
-        </div>
-
-        <a href="../index.html" class="back-link">← Back to Home</a>
-
-        <div class="login-footer">
-            <span class="privacy-badge">🔐 Privacy-first · Local data only</span>
-        </div>
+<section class="hero">
+  <div class="wrap narrow">
+    <span class="eyebrow">Assistive Innovation Challenge 2026</span>
+    <svg class="bloom" viewBox="0 0 140 140" aria-hidden="true">
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--sage)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--lavender)" transform="rotate(60 70 70)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--sage)" transform="rotate(120 70 70)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--lavender)" transform="rotate(180 70 70)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--sage)" transform="rotate(240 70 70)"/></g>
+      <g class="petal"><ellipse cx="70" cy="34" rx="17" ry="30" fill="var(--lavender)" transform="rotate(300 70 70)"/></g>
+      <circle cx="70" cy="70" r="16" fill="var(--marigold)"/>
+    </svg>
+    <h1>A calmer way through the early years.</h1>
+    <p class="lede">AutiBloom is a gentle companion built by and for autistic parents — feeding, sleep, and routine guidance with a sensory-friendly lens, plus tools for when things get loud.</p>
+    <div class="cta-row">
+      <a href="login.html" class="btn btn-primary">Get started — it's free</a>
+      <a href="#why" class="btn btn-ghost">Why AutiBloom</a>
     </div>
+    <p class="privacy-note">🔒 Everything stays on this device. No account servers, no data collection, nothing to sell.</p>
+  </div>
+</section>
 
-    <script>
-        // ===== Toggle between Login and Signup =====
-        let isLoginMode = true;
-        const loginForm = document.getElementById('login-form');
-        const signupForm = document.getElementById('signup-form');
-        const toggleLink = document.getElementById('toggleFormLink');
+<section class="features">
+  <div class="card">
+    <div class="feature-icon">🍼</div>
+    <h3>Feeding guidance</h3>
+    <p>Sensory-aware tips for feeding cues, positioning, and touch-sensitivity days.</p>
+  </div>
+  <div class="card">
+    <div class="feature-icon">😴</div>
+    <h3>Sleep support</h3>
+    <p>Predictable routines that reduce decision load for both of you.</p>
+  </div>
+  <div class="card">
+    <div class="feature-icon">😢</div>
+    <h3>Crying interpretation</h3>
+    <p>A steady checklist for hard moments, and permission to step back for 60 seconds.</p>
+  </div>
+  <div class="card">
+    <div class="feature-icon">📋</div>
+    <h3>Visual routines</h3>
+    <p>Simple, repeatable daily loops instead of rigid clock-watching.</p>
+  </div>
+  <div class="card">
+    <div class="feature-icon">🌿</div>
+    <h3>Sensory overload tools</h3>
+    <p>A breathing bloom grounding exercise for when you're overloaded, not just baby.</p>
+  </div>
+  <div class="card">
+    <div class="feature-icon">💬</div>
+    <h3>Always-available chat</h3>
+    <p>Works fully offline once loaded — no waiting on a server at 3am.</p>
+  </div>
+</section>
 
-        toggleLink.addEventListener('click', function(e) {
-            e.preventDefault();
-            isLoginMode = !isLoginMode;
-            if (isLoginMode) {
-                loginForm.style.display = 'block';
-                signupForm.style.display = 'none';
-                toggleLink.textContent = 'Need an account? Sign up →';
-            } else {
-                loginForm.style.display = 'none';
-                signupForm.style.display = 'block';
-                toggleLink.textContent = 'Already have an account? Log in →';
-            }
-        });
+<section class="why" id="why">
+  <div class="wrap center">
+    <span class="eyebrow">Why this exists</span>
+    <h2>Most parenting advice assumes a neurotypical parent.</h2>
+    <p>AutiBloom starts from a different assumption: that sensory limits, touch-aversion days, and needing predictable structure are normal parts of parenting — not obstacles to work around apologetically. Every suggestion here is written with that in mind.</p>
+    <a href="login.html" class="btn btn-primary">Set up your space</a>
+  </div>
+</section>
 
-        // ===== Login Handler =====
-        document.getElementById('login-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const email = document.getElementById('email').value;
-            if (email) {
-                localStorage.setItem('autibloom_user', JSON.stringify({
-                    email: email,
-                    loginTime: new Date().toISOString(),
-                    userId: 'user_' + Date.now()
-                }));
-                window.location.href = '../chat.html';
-            }
-        });
+<footer class="site-footer">
+  AutiBloom · Built for the Assistive Innovation Challenge 2026 · Not a medical device. For emergencies, call your local emergency number.
+</footer>
 
-        // ===== Signup Handler =====
-        document.getElementById('signup-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const name = document.getElementById('signup-name').value;
-            const email = document.getElementById('signup-email').value;
-            if (name && email) {
-                localStorage.setItem('autibloom_user', JSON.stringify({
-                    name: name,
-                    email: email,
-                    loginTime: new Date().toISOString(),
-                    userId: 'user_' + Date.now()
-                }));
-                window.location.href = '../chat.html';
-            }
-        });
-    </script>
+<script src="js/app.js"></script>
 </body>
 </html>
